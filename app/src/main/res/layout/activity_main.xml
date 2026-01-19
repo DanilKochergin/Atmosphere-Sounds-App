@@ -1,176 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:background="@drawable/background">
+    android:layout_height="match_parent">
+
+    <!-- Фон -->
+    <ImageView
+        android:id="@+id/backgroundImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Dark overlay -->
+    <View
+        android:id="@+id/darkOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#77000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Atmosphere"
+        android:textColor="@android:color/white"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <!-- РЯД 1 -->
+    <ImageButton
+        android:id="@+id/riverButton"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/forestButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:srcCompat="@drawable/river_icon"/>
 
     <ImageButton
         android:id="@+id/forestButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="150dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginBottom="50dp"
-        android:background="@drawable/shape"
-        android:contentDescription="@string/app_name"
-        android:rotationX="0"
-        android:scaleType="centerInside"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/rainButton"
-        app:layout_constraintStart_toEndOf="@+id/riverButton"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@drawable/forest_icon" />
-
-
-    <ImageButton
-        android:id="@+id/riverButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="50dp"
-
-        android:layout_marginTop="150dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginBottom="50dp"
-        android:background="@drawable/shape"
-        android:contentDescription="@string/app_name"
-        android:rotationX="0"
-        android:scaleType="centerInside"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/forestButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@drawable/river_icon" />
-
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        app:layout_constraintStart_toEndOf="@id/riverButton"
+        app:layout_constraintEnd_toStartOf="@id/rainButton"
+        app:srcCompat="@drawable/forest_icon"/>
 
     <ImageButton
         android:id="@+id/rainButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="150dp"
-        android:layout_marginEnd="50dp"
-        android:layout_marginBottom="50dp"
-        android:background="@drawable/shape"
-        android:contentDescription="@string/app_name"
-        android:rotationX="0"
-        android:scaleType="centerInside"
-        app:layout_constraintBottom_toBottomOf="parent"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        app:layout_constraintStart_toEndOf="@id/forestButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/forestButton"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@drawable/rain_png" />
+        app:srcCompat="@drawable/rain_png"/>
+
+    <!-- РЯД 2 -->
+    <ImageButton
+        android:id="@+id/windButton"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/riverButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/stormButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:srcCompat="@drawable/wind_icon"/>
 
     <ImageButton
-        android:id="@+id/pauseButton"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginStart="200dp"
-        android:layout_marginTop="30dp"
-        android:layout_marginEnd="200dp"
-        android:layout_marginBottom="30dp"
-        android:background="@android:color/transparent"
-        android:scaleType="centerInside"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.406"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0"
-        app:srcCompat="@drawable/pause_button" />
-
-    <ImageView
-        android:id="@+id/windButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
-        app:layout_constraintEnd_toStartOf="@+id/stormButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/riverButton"
-        app:srcCompat="@drawable/wind_icon" />
-
-    <ImageView
-        android:id="@+id/bonfireButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
-        app:layout_constraintEnd_toStartOf="@+id/caveButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/windButton"
-        app:srcCompat="@drawable/bonfir_icon" />
-
-    <ImageView
-        android:id="@+id/caveButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
-        app:layout_constraintEnd_toStartOf="@+id/cicadaButton"
-        app:layout_constraintStart_toEndOf="@+id/bonfireButton"
-        app:layout_constraintTop_toBottomOf="@+id/stormButton"
-        app:srcCompat="@drawable/cave_icon" />
-
-    <ImageView
-        android:id="@+id/cicadaButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="50dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/caveButton"
-        app:layout_constraintTop_toBottomOf="@+id/cityButton"
-        app:srcCompat="@drawable/cicada_icon" />
-
-    <ImageView
         android:id="@+id/stormButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="30dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
-        app:layout_constraintEnd_toStartOf="@+id/cityButton"
-        app:layout_constraintStart_toEndOf="@+id/windButton"
-        app:layout_constraintTop_toBottomOf="@+id/forestButton"
-        app:srcCompat="@drawable/storm_icon" />
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/forestButton"
+        app:layout_constraintStart_toEndOf="@id/windButton"
+        app:layout_constraintEnd_toStartOf="@id/cityButton"
+        app:srcCompat="@drawable/storm_icon"/>
 
-    <ImageView
+    <ImageButton
         android:id="@+id/cityButton"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="50dp"
-        android:background="@drawable/shape"
-        android:scaleType="centerInside"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/rainButton"
+        app:layout_constraintStart_toEndOf="@id/stormButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/stormButton"
-        app:layout_constraintTop_toBottomOf="@+id/rainButton"
-        app:srcCompat="@drawable/city_icon" />
+        app:srcCompat="@drawable/city_icon"/>
+
+    <!-- РЯД 3 -->
+    <ImageButton
+        android:id="@+id/bonfireButton"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/windButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/caveButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:srcCompat="@drawable/bonfir_icon"/>
+
+    <ImageButton
+        android:id="@+id/caveButton"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/stormButton"
+        app:layout_constraintStart_toEndOf="@id/bonfireButton"
+        app:layout_constraintEnd_toStartOf="@id/cicadaButton"
+        app:srcCompat="@drawable/cave_icon"/>
+
+    <ImageButton
+        android:id="@+id/cicadaButton"
+        style="@style/SoundButton"
+        app:layout_constraintTop_toBottomOf="@id/cityButton"
+        app:layout_constraintStart_toEndOf="@id/caveButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@drawable/cicada_icon"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
